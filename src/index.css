@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #070B11;
+  color: #F3F4F6;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  touch-action: manipulation;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar for mobile panels */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D131F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1F293D;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2D3E5B;
+}
+
+/* Glassmorphism & Custom Card styles matching reference */
+.fiesta-card {
+  background: #101726;
+  border: 1px solid #1C263A;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.4);
+}
+
+.fiesta-card-interactive {
+  background: #101726;
+  border: 1px solid #1C263A;
+  border-radius: 16px;
+  transition: all 0.2s ease-in-out;
+}
+
+.fiesta-card-interactive:active {
+  transform: scale(0.98);
+  background: #162033;
+  border-color: #2E4163;
+}
+
+.fiesta-gradient-header {
+  background: linear-gradient(180deg, rgba(16, 23, 38, 0.8) 0%, rgba(7, 11, 17, 0.95) 100%);
+  backdrop-filter: blur(12px);
+}
+
+/* Gauge needle animation */
+@keyframes needleMove {
+  0% { transform: rotate(-90deg); }
+  100% { transform: rotate(var(--needle-angle, 0deg)); }
+}
+
+.needle-indicator {
+  transform-origin: bottom center;
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Pulse animation for urgent badges */
+@keyframes urgentPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(1.05); }
+}
+
+.urgent-badge {
+  animation: urgentPulse 2s infinite ease-in-out;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
