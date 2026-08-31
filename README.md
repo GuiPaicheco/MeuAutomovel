@@ -1,0 +1,103 @@
+# Meu Fiesta
+
+> **"Seu Fiesta. Seu histórico. Seu cuidado."**  
+> *Desenvolvido por Guilherme Paicheco Ferreira*
+
+---
+
+## 🚗 Sobre o Projeto
+
+O **Meu Fiesta** é uma central pessoal e assistente inteligente para proprietários do **Ford New Fiesta SE 1.6 TiVCT Flex 2014 (Hatch 5 portas Automático)**.
+
+Construído com arquitetura **100% Offline-First**, o aplicativo roda inteiramente de forma local no dispositivo (Android / Web), sem dependência de internet, Firebase, Supabase ou servidores externos.
+
+---
+
+## ✨ Principais Funcionalidades
+
+### 1. 📊 Dashboard Inteligente (Início)
+- **Visualização Automotiva Premium**: Render estilizado do Ford Fiesta Preto 5 portas.
+- **Métricas em Tempo Real**: Hodômetro atual, nível de combustível com autonomia estimada, consumo médio (km/L) e custo médio por km (R$/km).
+- **Próxima Manutenção**: Cartão com indicador de progresso e contagem regressiva por km ou tempo.
+- **Saúde do Veículo (8 Subsistemas)**: Motor, Óleo, Arrefecimento, Freios, Pneus, Bateria, Transmissão Powershift e Iluminação com diagnóstico em tempo real.
+- **Recomendações "Hoje"**: Ações imediatas prioritárias calculadas localmente.
+
+### 2. ⛽ Gestão e Inteligência de Combustível
+- **Recomendação Inteligente**: Algoritmo calibrado para a rotina diária (50 km vias rápidas prefeitura / 20 km morros faculdade) e regra dos 70% com preferência por gasolina aditivada.
+- **Gauge de Decisão**: Mostrador visual com ponteiro dinâmico e explicação clara do custo/km e economia mensal.
+- **Histórico Completo de Abastecimentos**: Registro rápido (<10 segundos), cálculo automático de km/L, R$/km e filtros por combustível.
+- **Gráficos de Análise**: Evolução de consumo (km/L), custo por km e gastos mensais.
+
+### 3. 🔧 Manutenção Preventiva e Uso Severo
+- **Cálculo de Dupla Métrica**: Quilometragem ou meses ("o que ocorrer primeiro").
+- **Modo Uso Severo**: Intervalos reduzidos configuráveis (ex: óleo a cada 5.000 km / 6 meses).
+- **Checklist Técnico**: Passo a passo do que inspecionar em cada revisão.
+- **Linha do Tempo de Manutenções**: Histórico de oficinas, peças trocadas e notas de serviço.
+
+### 4. 📖 Manual do Proprietário & Mapa de Fusíveis Offline
+- **Busca Textual Instantânea**: Localiza procedimentos, fluidos, lâmpadas e circuitos elétricos offline.
+- **Mapa Interativo de Fusíveis**: Diagramas coloridos por amperagem do compartimento do motor, painel interno (porta-luvas) e bateria.
+- **Dicionário do Painel**: Gravidade (Urgente / Atenção / Informativo), significado e ações recomendadas para cada luz espia.
+- **Guias Rápidos Passo a Passo**: Procedimentos ilustrados com ferramentas necessárias, precauções e referências no manual.
+
+### 5. 📂 Documentos, Pneus, Despesas & Backup
+- **Carteira Digital Offline**: Armazenamento seguro de CRLV, CNH, seguro e comprovantes.
+- **Pneus e Calibragem Oficial**: Pressões de fábrica para carga normal (31/26 PSI) e carga total (35/41 PSI), estepe (41 PSI) e medição de sulco.
+- **Despesas Gerais**: Categorização de impostos (IPVA), seguro, lavagem e manutenção.
+- **Backup & Restauração**: Exportação/Importação em ZIP, JSON, planilhas CSV e relatórios completos em PDF com validação de integridade.
+
+---
+
+## 🛠️ Stack Tecnológica
+
+- **Frontend**: React 18, TypeScript, Tailwind CSS, Lucide React, HTML5 Canvas / SVG.
+- **Mobile Engine**: Capacitor 6 (Android nativo).
+- **Banco de Dados**: SQLite Local / IndexedDB Storage (`@capacitor-community/sqlite`).
+- **Arquivos & Exportação**: JSZip (backup ZIP), jsPDF (relatórios em PDF).
+- **Testes**: Vitest.
+
+---
+
+## 🚀 Como Executar o Projeto
+
+### Pré-requisitos:
+- Node.js >= 18
+- npm >= 9
+
+### Instalação e Desenvolvimento Web:
+```bash
+# Instalar dependências
+npm install
+
+# Iniciar servidor de desenvolvimento
+npm run dev
+
+# Executar suíte de testes unitários
+npm test
+
+# Gerar build de produção
+npm run build
+```
+
+### Build e Sincronização Android:
+```bash
+# Sincronizar assets com o projeto nativo Android
+npx cap sync android
+
+# Abrir no Android Studio
+npx cap open android
+```
+
+---
+
+## 🔒 Privacidade e Segurança
+
+- **100% Local**: Nenhum dado pessoal, placa, chassi ou foto é transmitido para servidores remotos.
+- **Sem Rastreamento**: Zero telemetria de terceiros ou publicidade.
+
+---
+
+## 👤 Autor
+
+**Guilherme Paicheco Ferreira**  
+Repositório Oficial: [https://github.com/GuiPaicheco/MeuFiesta.git](https://github.com/GuiPaicheco/MeuFiesta.git)

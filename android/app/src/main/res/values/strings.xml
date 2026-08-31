@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Meu Fiesta</string>
+    <string name="title_activity_main">Meu Fiesta</string>
+    <string name="package_name">com.guilherme.meufiesta</string>
+    <string name="custom_url_scheme">com.guilherme.meufiesta</string>
+</resources>
