@@ -13,6 +13,20 @@ Construído com arquitetura **100% Offline-First**, o aplicativo roda inteiramen
 
 ---
 
+## ⚠️ Caminho do Projeto no Windows (Recomendação Android Gradle)
+
+Para compilar no Android Studio ou via linha de comando Gradle no Windows sem erros de caracteres não ASCII (evitando acentos como em "Programação"), clone ou posicione o projeto em um caminho limpo, por exemplo:
+
+```
+C:\Dev\MeuFiesta
+```
+ou
+```
+C:\Projetos\MeuFiesta
+```
+
+---
+
 ## ✨ Principais Funcionalidades
 
 ### 1. 📊 Dashboard Inteligente (Início)
@@ -58,33 +72,42 @@ Construído com arquitetura **100% Offline-First**, o aplicativo roda inteiramen
 
 ---
 
-## 🚀 Como Executar o Projeto
+## 🚀 Como Executar e Gerar o APK
 
 ### Pré-requisitos:
-- Node.js >= 18
-- npm >= 9
+- Node.js >= 18 e npm >= 9
+- JDK 17 (Java 17 JBR)
+- Android SDK (API 34)
 
-### Instalação e Desenvolvimento Web:
+### 1. Instalação e Testes:
 ```bash
 # Instalar dependências
 npm install
 
-# Iniciar servidor de desenvolvimento
-npm run dev
-
-# Executar suíte de testes unitários
+# Executar suíte de testes unitários automatizados
 npm test
 
-# Gerar build de produção
+# Gerar build web de produção
 npm run build
+
+# Sincronizar assets com o projeto Android
+npx cap sync android
 ```
 
-### Build e Sincronização Android:
+### 2. Gerar o APK Android (Debug / Release):
 ```bash
-# Sincronizar assets com o projeto nativo Android
-npx cap sync android
+# Acessar a pasta android e executar o Gradle Wrapper:
+cd android
+./gradlew assembleDebug
+```
 
-# Abrir no Android Studio
+O arquivo APK compilado será gerado em:
+```
+android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+### 3. Abrir no Android Studio:
+```bash
 npx cap open android
 ```
 
