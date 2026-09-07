@@ -6,12 +6,25 @@
   color-scheme: dark;
   --safe-area-top: env(safe-area-inset-top, 0px);
   --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Primary Theme Palette: Purple (#3C096C & #240046) */
+  --color-bg-main: #10002B;
+  --color-bg-header: rgba(26, 0, 56, 0.92);
+  --color-bg-card: #240046;
+  --color-bg-card-hover: #2F0558;
+  --color-bg-card-inner: #170030;
+  --color-border-card: #3C096C;
+  --color-border-subtle: #5A189A;
+  --color-accent-primary: #7B2CBF;
+  --color-accent-hover: #9D4EDD;
+  --color-accent-light: #C77DFF;
+  --color-accent-glow: rgba(123, 44, 191, 0.45);
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #070B11;
+  background-color: var(--color-bg-main, #10002B);
   color: #F3F4F6;
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -21,48 +34,48 @@ body {
   overflow-x: hidden;
 }
 
-/* Custom Scrollbar for mobile panels */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0D131F;
+  background: var(--color-bg-main, #10002B);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1F293D;
+  background: var(--color-border-card, #3C096C);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2D3E5B;
+  background: var(--color-accent-primary, #7B2CBF);
 }
 
-/* Glassmorphism & Custom Card styles matching reference */
+/* Glassmorphism & Custom Card styles based on Theme Tokens */
 .fiesta-card {
-  background: #101726;
-  border: 1px solid #1C263A;
+  background: var(--color-bg-card, #240046);
+  border: 1px solid var(--color-border-card, #3C096C);
   border-radius: 16px;
   box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.4);
 }
 
 .fiesta-card-interactive {
-  background: #101726;
-  border: 1px solid #1C263A;
+  background: var(--color-bg-card, #240046);
+  border: 1px solid var(--color-border-card, #3C096C);
   border-radius: 16px;
   transition: all 0.2s ease-in-out;
 }
 
 .fiesta-card-interactive:active {
   transform: scale(0.98);
-  background: #162033;
-  border-color: #2E4163;
+  background: var(--color-bg-card-hover, #2F0558);
+  border-color: var(--color-border-subtle, #5A189A);
 }
 
 .fiesta-gradient-header {
-  background: linear-gradient(180deg, rgba(16, 23, 38, 0.8) 0%, rgba(7, 11, 17, 0.95) 100%);
+  background: linear-gradient(180deg, var(--color-bg-card, #240046) 0%, var(--color-bg-main, #10002B) 100%);
   backdrop-filter: blur(12px);
 }
 

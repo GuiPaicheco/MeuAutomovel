@@ -46,7 +46,8 @@ import {
   RotateCw,
   Car,
   Bike,
-  Edit3
+  Edit3,
+  Palette
 } from 'lucide-react';
 
 interface MoreViewProps {
@@ -68,6 +69,7 @@ interface MoreViewProps {
   onOpenGarage?: () => void;
   onOpenEditVehicle?: (vehicle: Vehicle) => void;
   onOpenAddVehicle?: () => void;
+  onOpenThemeCustomizer?: () => void;
 }
 
 export const MoreView: React.FC<MoreViewProps> = ({
@@ -88,7 +90,8 @@ export const MoreView: React.FC<MoreViewProps> = ({
   onWipeData,
   onOpenGarage,
   onOpenEditVehicle,
-  onOpenAddVehicle
+  onOpenAddVehicle,
+  onOpenThemeCustomizer
 }) => {
   // Sub-modals state
   const [activeModal, setActiveModal] = useState<
@@ -417,6 +420,23 @@ export const MoreView: React.FC<MoreViewProps> = ({
                   </div>
                   <ChevronRight className="w-4 h-4 text-slate-500" />
                 </button>
+
+                {/* Personalização de Cores & Tema */}
+                {onOpenThemeCustomizer && (
+                  <button
+                    onClick={onOpenThemeCustomizer}
+                    className="w-full p-3.5 flex items-center justify-between text-left hover:bg-slate-800/40 transition-colors"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Palette className="w-4 h-4 text-purple-400" />
+                      <div>
+                        <span className="text-xs font-medium text-slate-200 block">Personalização de Cores & Tema</span>
+                        <span className="text-[10px] text-purple-300/80 block">Tema Roxo (#3C096C & #240046) ou Cores Customizadas</span>
+                      </div>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-slate-500" />
+                  </button>
+                )}
 
                 {/* Configurações */}
                 <button

@@ -23,7 +23,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[#090E17]/95 backdrop-blur-md border-t border-[#1C2638] pb-[env(safe-area-inset-bottom,8px)] pt-2 px-2">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[var(--color-bg-header,rgba(26,0,56,0.95))] backdrop-blur-md border-t border-[var(--color-border-card,#3C096C)] pb-[env(safe-area-inset-bottom,8px)] pt-2 px-2 shadow-lg shadow-purple-950/50">
       <div className="max-w-md mx-auto flex items-center justify-around">
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -35,8 +35,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               onClick={() => onChangeTab(tab.id)}
               className={`flex flex-col items-center justify-center flex-1 py-1 px-2 relative transition-all duration-150 ${
                 isActive 
-                  ? 'text-emerald-400 font-semibold' 
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'text-[var(--color-accent-light,#C77DFF)] font-semibold' 
+                  : 'text-slate-400 hover:text-purple-200'
               }`}
             >
               <div className="relative">
@@ -45,11 +45,11 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                   <span className="absolute -top-1 -right-1.5 w-2 h-2 bg-amber-400 rounded-full animate-ping" />
                 )}
               </div>
-              <span className={`text-[11px] mt-1 tracking-tight ${isActive ? 'text-emerald-400 font-medium' : 'text-slate-400'}`}>
+              <span className={`text-[11px] mt-1 tracking-tight ${isActive ? 'text-[var(--color-accent-light,#C77DFF)] font-medium' : 'text-slate-400'}`}>
                 {tab.label}
               </span>
               {isActive && (
-                <div className="w-4 h-0.5 bg-emerald-400 rounded-full mt-0.5 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+                <div className="w-4 h-0.5 bg-[var(--color-accent-light,#C77DFF)] rounded-full mt-0.5 shadow-[0_0_8px_rgba(199,125,255,0.9)]" />
               )}
             </button>
           );

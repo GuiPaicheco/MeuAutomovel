@@ -21,6 +21,8 @@ import { ManualView } from './views/ManualView';
 import { MoreView } from './views/MoreView';
 import { GarageModal } from './components/modals/GarageModal';
 import { VehicleFormModal } from './components/modals/VehicleFormModal';
+import { ThemeCustomizerModal } from './components/modals/ThemeCustomizerModal';
+import { ThemeManager } from './domain/themeManager';
 
 export function App() {
   const [hasStarted, setHasStarted] = useState(() => {
@@ -28,6 +30,11 @@ export function App() {
   });
 
   const [currentTab, setCurrentTab] = useState<TabType>('inicio');
+  
+  // Theme initialization
+  useEffect(() => {
+    ThemeManager.init();
+  }, []);
   
   // Multi-vehicle state
   const [vehicles, setVehicles] = useState<Vehicle[]>(() => db.getVehicles());
@@ -44,9 +51,10 @@ export function App() {
   const [documents, setDocuments] = useState<DocumentRecord[]>(() => db.getDocuments());
   const [settings, setSettings] = useState<AppSettings>(() => db.getSettings());
 
-  // Modals state for garage and vehicle form
+  // Modals state for garage, vehicle form and theme customizer
   const [isGarageOpen, setIsGarageOpen] = useState(false);
   const [isVehicleFormOpen, setIsVehicleFormOpen] = useState(false);
+  const [isThemeModalOpen, setIsThemeModalOpen] = useState(false);
   const [vehicleFormInitial, setVehicleFormInitial] = useState<Vehicle | null>(null);
   const [vehicleFormDefaultType, setVehicleFormDefaultType] = useState<VehicleType>('carro');
 
@@ -156,12 +164,12 @@ export function App() {
 
   const handleAddExpense = (expenseData: Omit<Expense, 'id' | 'created_at'>) => {
     db.addExpense(expenseData);
-    setExpenses(db.getExpenses(activeVehicleId));
+    refreshActiveVehicleData(activeVehicleId);
   };
 
   const handleAddDocument = (docData: Omit<DocumentRecord, 'id' | 'created_at'>) => {
     db.addDocument(docData);
-    setDocuments(db.getDocuments(activeVehicleId));
+    refreshActiveVehicleData(activeVehicleId);
   };
 
   const handleDeleteDocument = (id: string) => {
@@ -176,12 +184,12 @@ export function App() {
   };
 
   const handleWipeData = () => {
-    db.wipeAllData();
     db.seedInitialData();
     refreshActiveVehicleData(db.getActiveVehicleId());
   };
 
   const handleNavigateFromDashboard = (tab: TabType) => {
+    setSelectedMaintenanceItem(null);
     setCurrentTab(tab);
   };
 
@@ -195,7 +203,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#070B11] text-slate-100 flex flex-col font-sans">
+    <div className="min-h-screen bg-[var(--color-bg-main,#10002B)] text-slate-100 flex flex-col font-sans">
       {/* Active Tab Views */}
       <main className="flex-1">
         {currentTab === 'inicio' && (
@@ -262,6 +270,7 @@ export function App() {
             onOpenGarage={() => setIsGarageOpen(true)}
             onOpenEditVehicle={handleOpenEditVehicle}
             onOpenAddVehicle={handleOpenAddVehicle}
+            onOpenThemeCustomizer={() => setIsThemeModalOpen(true)}
           />
         )}
       </main>
@@ -295,6 +304,12 @@ export function App() {
         onSave={handleSaveVehicle}
         initialVehicle={vehicleFormInitial}
         defaultType={vehicleFormDefaultType}
+      />
+
+      {/* Global Theme & Color Customizer Modal */}
+      <ThemeCustomizerModal
+        isOpen={isThemeModalOpen}
+        onClose={() => setIsThemeModalOpen(false)}
       />
     </div>
   );

@@ -8,30 +8,41 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#090D14',
+        background: 'var(--color-bg-main, #10002B)',
         surface: {
-          DEFAULT: '#111823',
-          card: '#141C2B',
-          hover: '#1B2538',
-          border: '#1F2C42',
+          DEFAULT: 'var(--color-bg-card, #240046)',
+          card: 'var(--color-bg-card, #240046)',
+          hover: 'var(--color-bg-card-hover, #2F0558)',
+          inner: 'var(--color-bg-card-inner, #170030)',
+          border: 'var(--color-border-card, #3C096C)',
+          subtle: 'var(--color-border-subtle, #5A189A)',
+        },
+        brand: {
+          purple: '#3C096C',
+          dark: '#240046',
+          violet: '#5A189A',
+          amethyst: '#7B2CBF',
+          lavender: '#9D4EDD',
+          light: '#C77DFF',
+          glow: '#E0AAFF'
         },
         fiesta: {
           blue: '#1E6091',
-          accent: '#2A9D8F',
+          accent: '#7B2CBF',
           gold: '#E9C46A',
           amber: '#F4A261',
           danger: '#E76F51',
-          success: '#2EC4B6',
-          dark: '#0B0F17'
+          success: '#10B981',
+          dark: '#10002B'
         }
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
-        'glow-blue': '0 0 25px -5px rgba(42, 157, 143, 0.3)',
-        'glow-success': '0 0 20px -5px rgba(46, 196, 182, 0.4)',
-        'glow-card': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+        'glow-purple': '0 0 25px -5px rgba(123, 44, 191, 0.45)',
+        'glow-success': '0 0 20px -5px rgba(16, 185, 129, 0.4)',
+        'glow-card': '0 8px 32px 0 rgba(0, 0, 0, 0.45)',
       }
     },
   },
