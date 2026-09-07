@@ -1,4 +1,6 @@
-export type FuelType = 'etanol' | 'gasolina_comum' | 'gasolina_aditivada';
+export type VehicleType = 'carro' | 'moto' | 'outro';
+
+export type FuelType = 'etanol' | 'gasolina_comum' | 'gasolina_aditivada' | 'diesel' | 'gnv' | 'eletrico';
 
 export type MaintenanceStatus = 'em_dia' | 'proxima' | 'atencao' | 'atrasada';
 
@@ -12,10 +14,12 @@ export type HealthCategory =
   | 'pneus' 
   | 'bateria' 
   | 'transmissao' 
-  | 'iluminacao';
+  | 'iluminacao'
+  | 'relacao';
 
 export interface Vehicle {
   id: string;
+  type?: VehicleType; // 'carro' | 'moto' | 'outro'
   nickname: string;
   plate: string;
   renavam: string;
@@ -27,7 +31,7 @@ export interface Vehicle {
   version: string;
   engine: string;
   transmission: 'manual' | 'automatica';
-  doors: number;
+  doors?: number;
   color: string;
   fuel: string;
   purchase_date: string;
@@ -116,15 +120,15 @@ export interface Expense {
 export interface TireRecord {
   id: string;
   vehicle_id: string;
-  position: 'dianteiro_esquerdo' | 'dianteiro_direito' | 'traseiro_esquerdo' | 'traseiro_direito' | 'estepe';
-  size: string; // e.g. "195/50 R16" or "195/55 R15"
+  position: 'dianteiro_esquerdo' | 'dianteiro_direito' | 'traseiro_esquerdo' | 'traseiro_direito' | 'estepe' | 'dianteiro' | 'traseiro';
+  size: string; // e.g. "195/50 R16" or "110/70 R17"
   brand: string;
   model: string;
   install_date: string;
   install_km: number;
   tread_depth_mm: number; // Desgaste em mm
-  recommended_psi_normal: number; // PSI Carga Normal (ex: 31 Dianteiro, 26 Traseiro)
-  recommended_psi_full: number; // PSI Carga Total (ex: 35 Dianteiro, 41 Traseiro)
+  recommended_psi_normal: number; // PSI Carga Normal (ex: 31 Dianteiro, 26 Traseiro / Moto: 29 D, 33 T)
+  recommended_psi_full: number; // PSI Carga Total (ex: 35 Dianteiro, 41 Traseiro / Moto: 33 D, 36 T)
   last_psi_measured: number;
   last_pressure_date: string;
   notes?: string;

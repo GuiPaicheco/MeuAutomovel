@@ -5,19 +5,19 @@ interface FiestaCarGraphicProps {
   variant?: 'hero' | 'thumb' | 'side';
 }
 
-export const FiestaCarGraphic: React.FC<FiestaCarGraphicProps> = ({ 
+export const FiestaCarGraphic: React.FC<FiestaCarGraphicProps> = ({
   className = 'w-full h-auto',
-  variant = 'hero' 
+  variant = 'hero'
 }) => {
   return (
     <div className={`relative flex items-center justify-center ${className}`}>
       {/* Background ambient glow */}
       <div className="absolute inset-0 bg-gradient-to-t from-emerald-500/10 via-transparent to-transparent blur-xl pointer-events-none" />
-      
-      <svg 
-        viewBox="0 0 500 240" 
+
+      <svg
+        viewBox="0 0 500 240"
         className="w-full h-full drop-shadow-[0_12px_24px_rgba(0,0,0,0.8)]"
-        fill="none" 
+        fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -73,9 +73,9 @@ export const FiestaCarGraphic: React.FC<FiestaCarGraphicProps> = ({
         <ellipse cx="250" cy="215" rx="220" ry="18" fill="url(#shadowGlow)" />
 
         {/* Fiesta Hatchback Car Body 3/4 Front-Side View */}
-        
+
         {/* Main Body Shell */}
-        <path 
+        <path
           d="M 50 170 
              C 45 155, 55 130, 80 115 
              C 120 95, 175 75, 235 62 
@@ -87,63 +87,63 @@ export const FiestaCarGraphic: React.FC<FiestaCarGraphicProps> = ({
              C 270 175, 255 198, 195 198 
              C 180 198, 165 175, 135 175 
              C 105 175, 90 198, 55 198 
-             Z" 
-          fill="url(#bodyBlack)" 
-          stroke="#2D3748" 
+             Z"
+          fill="url(#bodyBlack)"
+          stroke="#2D3748"
           strokeWidth="1.5"
         />
 
         {/* Roof & Pillars Gloss Highlight */}
-        <path 
+        <path
           d="M 120 110 
              C 160 85, 220 65, 265 58 
              C 310 52, 350 56, 375 72 
              L 365 105 
              C 320 95, 250 92, 170 102 
-             Z" 
-          fill="url(#roofGloss)" 
+             Z"
+          fill="url(#roofGloss)"
           opacity="0.8"
         />
 
         {/* Windows & Greenhouses (5-door layout) */}
         {/* Front Windshield */}
-        <path 
+        <path
           d="M 125 108 
              C 165 88, 220 72, 260 65 
              L 255 102 
              C 210 105, 160 112, 130 120 
-             Z" 
-          fill="url(#glassTint)" 
-          stroke="#1E293B" 
+             Z"
+          fill="url(#glassTint)"
+          stroke="#1E293B"
           strokeWidth="1"
         />
         {/* Front Door Window */}
-        <path 
+        <path
           d="M 265 67 
              C 300 60, 335 64, 355 75 
              L 348 104 
              L 262 103 
-             Z" 
-          fill="url(#glassTint)" 
-          stroke="#1E293B" 
+             Z"
+          fill="url(#glassTint)"
+          stroke="#1E293B"
           strokeWidth="1"
         />
         {/* Rear Door Window & C-Pillar */}
-        <path 
+        <path
           d="M 360 77 
              C 375 85, 388 95, 395 106 
              L 353 105 
-             Z" 
-          fill="url(#glassTint)" 
-          stroke="#1E293B" 
+             Z"
+          fill="url(#glassTint)"
+          stroke="#1E293B"
           strokeWidth="1"
         />
 
         {/* Distinctive Kinetic 2.0 Ford Aston-style Hexagonal Grille */}
-        <polygon 
-          points="62,138 95,134 110,158 92,175 60,170" 
-          fill="#0B0F17" 
-          stroke="url(#chromeGrille)" 
+        <polygon
+          points="62,138 95,134 110,158 92,175 60,170"
+          fill="#0B0F17"
+          stroke="url(#chromeGrille)"
           strokeWidth="2.5"
         />
         {/* Grille Horizontal Chrome slats */}
@@ -156,13 +156,13 @@ export const FiestaCarGraphic: React.FC<FiestaCarGraphicProps> = ({
         <ellipse cx="88" cy="128" rx="8" ry="4.5" fill="#1E40AF" stroke="#E2E8F0" strokeWidth="1" />
 
         {/* Sleek Swept-back Elongated Headlights (Fiesta Signature) */}
-        <path 
+        <path
           d="M 72 124 
              C 90 120, 125 115, 148 118 
              C 135 128, 105 136, 80 137 
-             Z" 
-          fill="url(#headlightBeam)" 
-          stroke="#E2E8F0" 
+             Z"
+          fill="url(#headlightBeam)"
+          stroke="#E2E8F0"
           strokeWidth="1.5"
         />
         {/* Projector Lens Inner Glint */}
@@ -170,24 +170,24 @@ export const FiestaCarGraphic: React.FC<FiestaCarGraphicProps> = ({
         <circle cx="92" cy="128" r="7" stroke="#60A5FA" strokeWidth="1" fill="none" opacity="0.8" />
 
         {/* Right Headlight sliver (3/4 perspective) */}
-        <path 
-          d="M 52 142 C 55 138, 62 135, 68 135 L 64 146 Z" 
-          fill="url(#headlightBeam)" 
-          opacity="0.85" 
+        <path
+          d="M 52 142 C 55 138, 62 135, 68 135 L 64 146 Z"
+          fill="url(#headlightBeam)"
+          opacity="0.85"
         />
 
         {/* Side Body Crease Lines (Kinetic Design) */}
-        <path 
-          d="M 148 122 C 220 130, 320 126, 435 140" 
-          stroke="#334155" 
-          strokeWidth="1.8" 
-          fill="none" 
+        <path
+          d="M 148 122 C 220 130, 320 126, 435 140"
+          stroke="#334155"
+          strokeWidth="1.8"
+          fill="none"
         />
-        <path 
-          d="M 140 162 C 220 165, 300 163, 370 168" 
-          stroke="#1E293B" 
-          strokeWidth="1.2" 
-          fill="none" 
+        <path
+          d="M 140 162 C 220 165, 300 163, 370 168"
+          stroke="#1E293B"
+          strokeWidth="1.2"
+          fill="none"
         />
 
         {/* Door Handles (5-Door) */}
@@ -208,7 +208,7 @@ export const FiestaCarGraphic: React.FC<FiestaCarGraphicProps> = ({
           <line x1="105" y1="167" x2="131" y2="193" stroke="#94A3B8" strokeWidth="1.5" />
           <line x1="105" y1="193" x2="131" y2="167" stroke="#94A3B8" strokeWidth="1.5" />
           {/* Brake Caliper */}
-          <rect x="124" y="172" width="6" height="14" rx="2" fill="#E2E8F0" opacity="0.9" />
+          <rect x="124" y="172" width="6" height="14" rx="2" fill="#f0e2e2ff" opacity="0.9" />
         </g>
 
         {/* Rear Wheel & Alloy Rim */}
@@ -227,22 +227,22 @@ export const FiestaCarGraphic: React.FC<FiestaCarGraphicProps> = ({
         </g>
 
         {/* Rear Tail Light Wrap-around sliver */}
-        <path 
-          d="M 445 136 C 452 142, 458 148, 452 158 L 440 152 Z" 
-          fill="#DC2626" 
-          stroke="#EF4444" 
-          strokeWidth="1" 
+        <path
+          d="M 445 136 C 452 142, 458 148, 452 158 L 440 152 Z"
+          fill="#DC2626"
+          stroke="#EF4444"
+          strokeWidth="1"
         />
 
         {/* Front Lower Fog Lamp & Bezel */}
         <ellipse cx="75" cy="178" rx="4.5" ry="3.5" fill="#3B82F6" stroke="#64748B" strokeWidth="1" />
 
         {/* Mirror with LED turn signal indicator */}
-        <path 
-          d="M 230 115 C 235 110, 246 112, 248 118 L 232 120 Z" 
-          fill="#111827" 
-          stroke="#475569" 
-          strokeWidth="1" 
+        <path
+          d="M 230 115 C 235 110, 246 112, 248 118 L 232 120 Z"
+          fill="#111827"
+          stroke="#475569"
+          strokeWidth="1"
         />
         <line x1="234" y1="117" x2="244" y2="116" stroke="#F59E0B" strokeWidth="1" />
       </svg>

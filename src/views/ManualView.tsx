@@ -89,10 +89,10 @@ export const ManualView: React.FC = () => {
     <div className="min-h-screen bg-[#070B11] text-slate-100 pb-24 select-none">
       <Header 
         title="Manual & Guias" 
-        subtitle="Conhecimento técnico oficial do New Fiesta"
+        subtitle="Conhecimento técnico, fusíveis e luzes de advertência"
       />
 
-      <div className="p-4 space-y-4 max-w-md mx-auto">
+      <div className="max-w-md md:max-w-3xl lg:max-w-5xl mx-auto p-4 md:p-6 space-y-4 md:space-y-6">
         {/* Search Bar */}
         <div className="relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -125,26 +125,28 @@ export const ManualView: React.FC = () => {
                 Nenhum termo encontrado. Tente buscar por "fusível", "óleo", "pressão", "luz" ou "bateria".
               </p>
             ) : (
-              searchResults.map((res) => (
-                <div
-                  key={res.id}
-                  onClick={() => handleSelectSearchResult(res)}
-                  className="p-2.5 bg-[#0A0F1A] border border-[#172233] rounded-lg cursor-pointer hover:border-emerald-500/50 transition-colors"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] text-emerald-400 uppercase font-semibold">
-                      {res.category}
-                    </span>
-                    {res.badge && (
-                      <span className="text-[9px] px-1.5 py-0.5 bg-slate-800 text-slate-300 rounded font-mono">
-                        {res.badge}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                {searchResults.map((res) => (
+                  <div
+                    key={res.id}
+                    onClick={() => handleSelectSearchResult(res)}
+                    className="p-2.5 bg-[#0A0F1A] border border-[#172233] rounded-lg cursor-pointer hover:border-emerald-500/50 transition-colors"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] text-emerald-400 uppercase font-semibold">
+                        {res.category}
                       </span>
-                    )}
+                      {res.badge && (
+                        <span className="text-[9px] px-1.5 py-0.5 bg-slate-800 text-slate-300 rounded font-mono">
+                          {res.badge}
+                        </span>
+                      )}
+                    </div>
+                    <h4 className="text-xs font-bold text-white mt-0.5">{res.title}</h4>
+                    <p className="text-[11px] text-slate-400 line-clamp-2 mt-0.5">{res.snippet}</p>
                   </div>
-                  <h4 className="text-xs font-bold text-white mt-0.5">{res.title}</h4>
-                  <p className="text-[11px] text-slate-400 line-clamp-2 mt-0.5">{res.snippet}</p>
-                </div>
-              ))
+                ))}
+              </div>
             )}
           </div>
         )}
@@ -163,7 +165,7 @@ export const ManualView: React.FC = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`flex-1 min-w-[70px] py-1.5 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-all ${
+                className={`flex-1 min-w-[70px] py-2 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-all ${
                   isActive ? 'bg-emerald-500 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
@@ -174,11 +176,11 @@ export const ManualView: React.FC = () => {
           })}
         </div>
 
-        {/* Tab 1: Manual Principal (Screen 8 Grid) */}
+        {/* Tab 1: Manual Principal */}
         {activeTab === 'manual' && (
           <div className="space-y-4 animate-in fade-in duration-200">
-            {/* Grid 2x3 */}
-            <div className="grid grid-cols-2 gap-3">
+            {/* Grid 2x3 on mobile, 3/4 on tablet */}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
               {FIESTA_MANUAL_SECTIONS.map((sec) => {
                 const Icon = getManualIcon(sec.icon);
                 return (
