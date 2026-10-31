@@ -1,4 +1,4 @@
-# Meu Fiesta
+# Meu Automóvel
 
 > **"Seu Fiesta. Seu histórico. Seu cuidado."**  
 > *Desenvolvido por Guilherme Paicheco Ferreira*
@@ -7,7 +7,7 @@
 
 ## 🚗 Sobre o Projeto
 
-O **Meu Fiesta** é uma central pessoal e assistente inteligente para proprietários do **Ford New Fiesta SE 1.6 TiVCT Flex 2014 (Hatch 5 portas Automático)**.
+O **Meu Automóvel** é uma central pessoal e assistente inteligente para proprietários do **Ford New Fiesta SE 1.6 TiVCT Flex 2014 (Hatch 5 portas Automático)**.
 
 Construído com arquitetura **100% Offline-First**, o aplicativo roda inteiramente de forma local no dispositivo (Android / Web), sem dependência de internet, Firebase, Supabase ou servidores externos.
 
@@ -124,3 +124,35 @@ npx cap open android
 
 **Guilherme Paicheco Ferreira**  
 Repositório Oficial: [https://github.com/GuiPaicheco/MeuFiesta.git](https://github.com/GuiPaicheco/MeuFiesta.git)
+
+---
+
+## Guia rápido do repositório
+
+Aplicativo de gestão do veículo com histórico, abastecimentos e manutenção; React, TypeScript e Android com Capacitor.
+
+**Contexto:** Aplicativo pessoal.
+
+### Ambiente de desenvolvimento
+
+Requer Node.js e npm. Instale as dependências e inicie o ambiente de desenvolvimento:
+
+```bash
+git clone https://github.com/GuiPaicheco/MeuAutomovel.git
+cd MeuAutomovel
+npm install
+npm run dev
+```
+
+Consulte o endereço informado pelo servidor no terminal.
+
+| Script | Comando configurado |
+| --- | --- |
+| `npm run dev` | `vite` |
+| `npm run build` | `tsc && vite build` |
+| `npm run preview` | `vite preview` |
+| `npm run test` | `vitest run` |
+
+Se o projeto usar serviços externos, configure suas próprias variáveis de ambiente antes de executar os fluxos integrados. A instalação das dependências não configura banco, autenticação ou serviços remotos.
+
+Consulte os requisitos e as limitações nas seções acima antes de usar o sistema. Esta atualização revisa a documentação; não representa uma nova validação de execução ou de segurança.
