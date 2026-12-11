@@ -152,7 +152,3 @@ Consulte o endereço informado pelo servidor no terminal.
 | `npm run build` | `tsc && vite build` |
 | `npm run preview` | `vite preview` |
 | `npm run test` | `vitest run` |
-
-Se o projeto usar serviços externos, configure suas próprias variáveis de ambiente antes de executar os fluxos integrados. A instalação das dependências não configura banco, autenticação ou serviços remotos.
-
-Consulte os requisitos e as limitações nas seções acima antes de usar o sistema. Esta atualização revisa a documentação; não representa uma nova validação de execução ou de segurança.
